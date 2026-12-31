@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Equipe Tático</string>
-    <string name="header_hint">Controle diário da frota · Fibra Vip</string>
+    <string name="header_hint">Controle diário da frota · Fibra Vip Security</string>
 
     <string name="section_vehicles">Táticos</string>
     <string name="badge_daily_section">Obrigatório diariamente</string>
@@ -13,7 +13,7 @@
     <string name="item_vehicle_flow_desc">Controle diário de movimentação da frota</string>
 
     <string name="badge_daily">Obrigatório diariamente</string>
-    <string name="footer_text">Fibra Vip · Equipe Tático</string>
+    <string name="footer_text">Fibra Vip Security · Equipe Tático</string>
 
     <string name="sync_updating">Verificando atualizações…</string>
     <string name="sync_updated_at">Atualizado às %1$s</string>
