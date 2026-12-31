@@ -4,7 +4,22 @@
     android:id="@+id/rootCoordinator"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen">
+    android:background="#0A0418">
+
+    <!-- Full-bleed high-definition tactical patrol vehicle background -->
+    <ImageView
+        android:id="@+id/backgroundPhoto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_patrol_4k" />
+
+    <!-- Smooth dark gradient scrim preserving dramatic lighting while ensuring crisp text contrast -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_patrol_scrim" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,7 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_header_gradient"
-            android:elevation="4dp"
+            android:elevation="8dp"
             android:orientation="vertical"
             android:paddingStart="20dp"
             android:paddingTop="18dp"
@@ -108,7 +123,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Pull-to-refresh + Scrollable Content -->
+        <!-- Pull-to-refresh + Scrollable Content over 4K Patrol Car Background -->
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/swipeRefresh"
             android:layout_width="match_parent"
@@ -142,11 +157,11 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:visibility="gone"
-                        app:cardBackgroundColor="@color/fibra_amber_soft"
+                        app:cardBackgroundColor="#F2FFF5D6"
                         app:cardCornerRadius="16dp"
-                        app:cardElevation="1dp"
+                        app:cardElevation="4dp"
                         app:strokeColor="@color/fibra_amber"
-                        app:strokeWidth="1dp">
+                        app:strokeWidth="1.5dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -203,7 +218,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="14dp"
+                        android:layout_marginBottom="16dp"
                         android:orientation="vertical">
 
                         <LinearLayout
@@ -225,9 +240,13 @@
                                 android:layout_marginStart="8dp"
                                 android:fontFamily="sans-serif-medium"
                                 android:letterSpacing="0.01"
+                                android:shadowColor="#CC000000"
+                                android:shadowDx="0"
+                                android:shadowDy="2"
+                                android:shadowRadius="4"
                                 android:text="@string/section_vehicles"
-                                android:textColor="@color/text_primary"
-                                android:textSize="18sp"
+                                android:textColor="@color/white"
+                                android:textSize="19sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -237,8 +256,12 @@
                             android:layout_marginStart="30dp"
                             android:layout_marginTop="2dp"
                             android:fontFamily="sans-serif-medium"
+                            android:shadowColor="#CC000000"
+                            android:shadowDx="0"
+                            android:shadowDy="1"
+                            android:shadowRadius="3"
                             android:text="@string/badge_daily_section"
-                            android:textColor="@color/fibra_red"
+                            android:textColor="@color/fibra_amber"
                             android:textSize="12.5sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -260,8 +283,12 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
                         android:gravity="center"
+                        android:shadowColor="#CC000000"
+                        android:shadowDx="0"
+                        android:shadowDy="1"
+                        android:shadowRadius="3"
                         android:text="@string/sync_updating"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="#E2DFF0"
                         android:textSize="12sp" />
 
                     <TextView
@@ -270,8 +297,12 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:gravity="center"
+                        android:shadowColor="#CC000000"
+                        android:shadowDx="0"
+                        android:shadowDy="1"
+                        android:shadowRadius="3"
                         android:text="@string/footer_text"
-                        android:textColor="@color/text_muted"
+                        android:textColor="#B8B3CC"
                         android:textSize="12sp" />
                 </LinearLayout>
             </androidx.core.widget.NestedScrollView>

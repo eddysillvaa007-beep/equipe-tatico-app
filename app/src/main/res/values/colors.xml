@@ -2,6 +2,7 @@
 <resources>
     <!-- Fibra Vip Official Brand Palette -->
     <color name="fibra_red">#FF0040</color>
+    <color name="icon_security_red">#E6002E</color>
     <color name="fibra_red_dark">#CC0033</color>
     <color name="fibra_red_soft">#FFE6ED</color>
     <color name="fibra_navy">#13003D</color>
