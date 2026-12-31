@@ -5,9 +5,9 @@
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/fibra_navy</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="android:colorBackground">#0A0418</item>
+        <item name="android:colorBackground">@color/bg_screen</item>
         <item name="android:statusBarColor">@color/fibra_navy</item>
-        <item name="android:navigationBarColor">#060312</item>
+        <item name="android:navigationBarColor">@color/bg_screen</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

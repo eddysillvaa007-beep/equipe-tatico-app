@@ -7,11 +7,11 @@
     android:layout_marginBottom="12dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="#EBF8F9FD"
+    app:cardBackgroundColor="@color/bg_card"
     app:cardCornerRadius="18dp"
-    app:cardElevation="6dp"
+    app:cardElevation="2dp"
     app:rippleColor="@color/fibra_red_soft"
-    app:strokeColor="#66FFFFFF"
+    app:strokeColor="@color/border_card"
     app:strokeWidth="1dp">
 
     <LinearLayout

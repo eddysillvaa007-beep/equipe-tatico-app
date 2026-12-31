@@ -75,7 +75,7 @@ class MainActivity : AppCompatActivity() {
 
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = false
-            isAppearanceLightNavigationBars = false
+            isAppearanceLightNavigationBars = true
         }
 
         applySystemInsets()
@@ -100,7 +100,7 @@ class MainActivity : AppCompatActivity() {
 
         val versionName = runCatching {
             packageManager.getPackageInfo(packageName, 0).versionName
-        }.getOrNull() ?: "1.3.0"
+        }.getOrNull() ?: "1.3.2"
         binding.footerVersion.text = "${getString(R.string.footer_text)} · v$versionName"
 
         bindCustomTabsService()
