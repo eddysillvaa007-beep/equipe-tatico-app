@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Equipe Tático</string>
+    <string name="header_hint">Controle diário da frota · Fibra Vip</string>
+
+    <string name="section_vehicles">Táticos</string>
+    <string name="badge_daily_section">Obrigatório diariamente</string>
+
+    <string name="item_vehicle_inspection_title">Inspeção Veicular</string>
+    <string name="item_vehicle_inspection_desc">Checklist obrigatório antes de sair com o veículo</string>
+
+    <string name="item_vehicle_flow_title">Entrada e Saída de Veículos</string>
+    <string name="item_vehicle_flow_desc">Controle diário de movimentação da frota</string>
+
+    <string name="badge_daily">Obrigatório diariamente</string>
+    <string name="footer_text">Fibra Vip · Equipe Tático</string>
+
+    <string name="sync_updating">Verificando atualizações…</string>
+    <string name="sync_updated_at">Atualizado às %1$s</string>
+    <string name="sync_offline_cache">Modo offline · links salvos</string>
+    <string name="action_refresh_desc">Atualizar</string>
+
+    <string name="update_banner_title">Nova versão v%1$s disponível</string>
+    <string name="update_banner_subtitle">Toque aqui para atualizar o aplicativo</string>
+    <string name="update_dialog_title">Atualização disponível (v%1$s)</string>
+    <string name="update_dialog_default_notes">Uma nova versão do Equipe Tático está disponível. O app será atualizado por cima sem precisar desinstalar.</string>
+    <string name="update_action_now">Atualizar agora</string>
+    <string name="update_action_later">Depois</string>
+    <string name="update_downloading">Baixando atualização…</string>
+    <string name="update_downloading_pct">Baixando atualização… %1$d%%</string>
+    <string name="update_error_download">Não foi possível baixar a atualização. Tente novamente.</string>
+    <string name="update_permission_title">Permitir atualização</string>
+    <string name="update_permission_msg">Autorize o Equipe Tático a instalar atualizações uma única vez nas configurações do Android. Assim que voltar, a atualização continuará automaticamente.</string>
+    <string name="update_permission_action">Abrir configurações</string>
+
+    <string name="error_no_internet">Sem conexão com a internet. Verifique seu Wi-Fi ou dados móveis.</string>
+    <string name="action_open_anyway">Tentar</string>
+    <string name="error_open_link">Não foi possível abrir o link neste aparelho.</string>
+</resources>

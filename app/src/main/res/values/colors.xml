@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fibra Vip Official Brand Palette -->
+    <color name="fibra_red">#FF0040</color>
+    <color name="fibra_red_dark">#CC0033</color>
+    <color name="fibra_red_soft">#FFE6ED</color>
+    <color name="fibra_navy">#13003D</color>
+    <color name="fibra_navy_light">#240B5C</color>
+    <color name="fibra_navy_soft">#EBE8F5</color>
+    <color name="fibra_amber">#FFBA00</color>
+    <color name="fibra_amber_soft">#FFF5D6</color>
+    <color name="fibra_amber_text">#8A5A00</color>
+    <color name="fibra_blue">#009FE3</color>
+    <color name="fibra_blue_soft">#E1F5FE</color>
+    <color name="fibra_blue_text">#006494</color>
+    <color name="fibra_green">#00A859</color>
+    <color name="fibra_green_soft">#E3F8EE</color>
+
+    <!-- Neutral UI Surfaces -->
+    <color name="bg_screen">#F4F5F9</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="border_card">#E6E8F0</color>
+    <color name="text_primary">#13003D</color>
+    <color name="text_secondary">#5A5F78</color>
+    <color name="text_muted">#878CA3</color>
+    <color name="white">#FFFFFF</color>
+</resources>
