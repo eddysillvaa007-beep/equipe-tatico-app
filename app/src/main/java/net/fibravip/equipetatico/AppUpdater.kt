@@ -25,8 +25,11 @@ data class AppUpdateInfo(
 
 object AppUpdater {
 
-    private const val UPDATE_MANIFEST_URL =
-        "https://github.com/eddysillvaa007-beep/equipe-tatico-app/releases/latest/download/update.json"
+    private const val UPDATE_MANIFEST_PRIMARY =
+        "https://api.github.com/repos/eddysillvaa007-beep/equipe-tatico-app/contents/update.json?ref=ota"
+
+    private const val UPDATE_MANIFEST_FALLBACK =
+        "https://raw.githubusercontent.com/eddysillvaa007-beep/equipe-tatico-app/ota/update.json"
 
     private const val MAX_REDIRECTS = 6
 
@@ -38,20 +41,11 @@ object AppUpdater {
     }
 
     fun checkForUpdate(context: Context): AppUpdateInfo? {
-        var connection: HttpURLConnection? = null
+        val body = fetchManifest(UPDATE_MANIFEST_PRIMARY, acceptRawGitHub = true)
+            ?: fetchManifest("$UPDATE_MANIFEST_FALLBACK?t=${System.currentTimeMillis()}", acceptRawGitHub = false)
+            ?: return null
+
         return try {
-            val urlWithBust = "$UPDATE_MANIFEST_URL?t=${System.currentTimeMillis()}"
-            connection = openWithRedirects(urlWithBust, connectTimeoutMs = 7000, readTimeoutMs = 7000)
-                ?: return null
-
-            if (connection.responseCode !in 200..299) {
-                return null
-            }
-
-            val body = BufferedReader(InputStreamReader(connection.inputStream, Charsets.UTF_8)).use {
-                it.readText()
-            }
-
             val json = JSONObject(body)
             val remoteCode = json.optLong("versionCode", 0L)
             val remoteName = json.optString("versionName", "").trim()
@@ -72,6 +66,28 @@ object AppUpdater {
                 )
             } else {
                 null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun fetchManifest(url: String, acceptRawGitHub: Boolean): String? {
+        var connection: HttpURLConnection? = null
+        return try {
+            connection = openWithRedirects(
+                initialUrl = url,
+                connectTimeoutMs = 7000,
+                readTimeoutMs = 7000,
+                acceptHeader = if (acceptRawGitHub) "application/vnd.github.raw" else "application/json"
+            ) ?: return null
+
+            if (connection.responseCode !in 200..299) {
+                return null
+            }
+
+            BufferedReader(InputStreamReader(connection.inputStream, Charsets.UTF_8)).use {
+                it.readText()
             }
         } catch (_: Exception) {
             null
@@ -197,7 +213,8 @@ object AppUpdater {
     private fun openWithRedirects(
         initialUrl: String,
         connectTimeoutMs: Int,
-        readTimeoutMs: Int
+        readTimeoutMs: Int,
+        acceptHeader: String? = null
     ): HttpURLConnection? {
         var currentUrl = initialUrl
         for (attempt in 0 until MAX_REDIRECTS) {
@@ -208,6 +225,9 @@ object AppUpdater {
                 useCaches = false
                 setRequestProperty("Cache-Control", "no-cache")
                 setRequestProperty("User-Agent", "EquipeTaticoAndroid/1.2")
+                if (!acceptHeader.isNullOrBlank()) {
+                    setRequestProperty("Accept", acceptHeader)
+                }
             }
             val code = conn.responseCode
             if (code in listOf(
